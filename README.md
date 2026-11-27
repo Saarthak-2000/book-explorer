@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📚 Book Explorer – Discover Your Next Read
 
 A responsive book discovery web application built using Node.js, Express.js, EJS, and Axios. Users can search for books by title, explore book covers, view author information and publication years, and access book details through Open Library.
@@ -134,3 +135,6 @@ The application handles:
 ## 👨‍💻 Author
 
 Developed as a Web Development Capstone Project to practice API integration, backend development, and dynamic web rendering using Node.js, Express.js, Axios, and EJS.
+=======
+# book-explorer
+>>>>>>> 88e6c9eb4eb778615a803b641f8775eace7637a9
