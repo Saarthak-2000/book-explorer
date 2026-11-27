@@ -1,0 +1,406 @@
+
+/* Import fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+
+/* Reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* Main body styling */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f7f5f0;
+  color: #242824;
+  min-height: 100vh;
+}
+
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #ffffff;
+  border-bottom: 1px solid #e9e7e1;
+}
+
+
+/* Website logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #243d30;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* Logo icon */
+.logo-icon {
+  font-size: 26px;
+}
+
+
+/* Navbar tagline */
+.nav-text {
+  color: #777c76;
+  font-size: 14px;
+}
+
+
+/* Main container */
+.container {
+  width: 88%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* Hero section */
+.hero {
+  text-align: center;
+  padding: 90px 20px 65px;
+}
+
+
+/* Small heading above the main heading */
+.eyebrow {
+  color: #64816d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+
+/* Main hero heading */
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.15;
+  color: #263e31;
+  margin-bottom: 22px;
+}
+
+
+/* Hero description */
+.description {
+  color: #737872;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+
+/* Search form */
+.search-form {
+  display: flex;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 8px;
+  border: 1px solid #e3e5df;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+
+/* Search input */
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 15px;
+  background: transparent;
+  font-family: inherit;
+}
+
+
+/* Search button */
+.search-form button {
+  border: none;
+  background: #304e3c;
+  color: white;
+  padding: 0 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+
+/* Search button hover */
+.search-form button:hover {
+  background: #42654f;
+}
+
+
+/* Results section */
+.results-section {
+  padding-bottom: 80px;
+}
+
+
+/* Results heading area */
+.section-heading {
+  margin-bottom: 28px;
+}
+
+
+/* Results title */
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: #263e31;
+  margin-bottom: 8px;
+}
+
+
+/* Results subtitle */
+.section-heading p {
+  color: #777c76;
+  font-size: 14px;
+}
+
+
+/* Books grid */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+
+/* Book card */
+.book-card {
+  background: white;
+  border: 1px solid #ecebe6;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* Book card hover */
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* Book cover area */
+.book-cover {
+  height: 270px;
+  background: #eeece5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+/* Book image */
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* Missing cover display */
+.no-cover {
+  text-align: center;
+  color: #777c76;
+  padding: 20px;
+}
+
+
+/* Missing cover icon */
+.no-cover span {
+  font-size: 50px;
+}
+
+
+/* Missing cover text */
+.no-cover p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+
+/* Book details */
+.book-info {
+  padding: 18px;
+}
+
+
+/* Book title */
+.book-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  color: #293c30;
+}
+
+
+/* Author information */
+.author {
+  color: #5d6c60;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+
+/* Publication year */
+.year {
+  color: #858982;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+
+/* Book link */
+.book-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #42654f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* Book link hover */
+.book-link:hover {
+  color: #243d30;
+  text-decoration: underline;
+}
+
+
+/* Error and empty messages */
+.message {
+  text-align: center;
+  background: white;
+  padding: 40px 20px;
+  border: 1px solid #ecebe6;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+
+
+/* Error message */
+.error-message {
+  color: #a13c3c;
+}
+
+
+/* Empty search message */
+.empty-message h3 {
+  color: #293c30;
+  margin-bottom: 10px;
+}
+
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid #e5e3dd;
+  color: #777c76;
+  font-size: 13px;
+  background: white;
+}
+
+
+/* Space between footer lines */
+.footer p + p {
+  margin-top: 8px;
+}
+
+
+/* Responsive design for tablets */
+@media (max-width: 1000px) {
+
+  .books-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* Responsive design for smaller tablets and phones */
+@media (max-width: 700px) {
+
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .hero {
+    padding: 65px 10px 45px;
+  }
+
+  .book-cover {
+    height: 230px;
+  }
+
+}
+
+
+/* Responsive design for small mobile screens */
+@media (max-width: 450px) {
+
+  .container {
+    width: 92%;
+  }
+
+  .nav-text {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .search-form button {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .search-form input {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .books-grid {
+    gap: 12px;
+  }
+
+  .book-cover {
+    height: 190px;
+  }
+
+  .book-info {
+    padding: 13px;
+  }
+
+  .book-info h3 {
+    font-size: 16px;
+  }
+
+}

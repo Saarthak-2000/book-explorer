@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- Set character encoding for the page -->
+  <meta charset="UTF-8">
+
+  <!-- Make the website responsive on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Website title shown in the browser tab -->
+  <title>Book Explorer | Discover Your Next Read</title>
+
+  <!-- Connect our CSS stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+  <!-- Main website header -->
+  <header class="navbar">
+
+    <!-- Website logo and name -->
+    <a href="/" class="logo">
+      <span class="logo-icon">📚</span>
+      Book Explorer
+    </a>
+
+    <!-- Short tagline -->
+    <span class="nav-text">Discover your next read</span>
+
+  </header>
+
+
+  <!-- Main content area -->
+  <main class="container">
+
+    <!-- Hero section -->
+    <section class="hero">
+
+      <p class="eyebrow">YOUR NEXT FAVORITE BOOK IS HERE</p>
+
+      <h1>Explore stories.<br>Discover knowledge.</h1>
+
+      <p class="description">
+        Search millions of books and find something worth reading.
+      </p>
+
+
+      <!-- Search form -->
+      <form action="/search" method="GET" class="search-form">
+
+        <!-- Search input -->
+        <input
+          type="text"
+          name="query"
+          placeholder="Search by book title..."
+          value="<%= query %>"
+          required
+        >
+
+        <!-- Submit button -->
+        <button type="submit">Search Books</button>
+
+      </form>
+
+    </section>
+
+
+    <!-- Results section -->
+    <section class="results-section">
+
+      <!-- Display search heading -->
+      <div class="section-heading">
+
+        <% if (query) { %>
+
+          <h2>Search Results</h2>
+
+          <p>
+            Results for "<%= query %>"
+          </p>
+
+        <% } else { %>
+
+          <h2>Start Exploring</h2>
+
+          <p>Enter a book title above to discover books.</p>
+
+        <% } %>
+
+      </div>
+
+
+      <!-- Display error message if an error exists -->
+      <% if (error) { %>
+
+        <div class="message error-message">
+          <%= error %>
+        </div>
+
+      <% } %>
+
+
+      <!-- Display message if no books are found -->
+      <% if (query && !error && books.length === 0) { %>
+
+        <div class="message empty-message">
+          <h3>No books found</h3>
+          <p>Try searching with another title or keyword.</p>
+        </div>
+
+      <% } %>
+
+
+      <!-- Display books if results exist -->
+      <% if (books.length > 0) { %>
+
+        <div class="books-grid">
+
+          <!-- Loop through every book returned by the API -->
+          <% books.forEach(book => { %>
+
+            <article class="book-card">
+
+              <!-- Book cover -->
+              <div class="book-cover">
+
+                <% if (book.cover_i) { %>
+
+                  <img
+                    src="https://covers.openlibrary.org/b/id/<%= book.cover_i %>-M.jpg"
+                    alt="Cover of <%= book.title %>"
+                    loading="lazy"
+                  >
+
+                <% } else { %>
+
+                  <div class="no-cover">
+                    <span>📚</span>
+                    <p>No cover available</p>
+                  </div>
+
+                <% } %>
+
+              </div>
+
+
+              <!-- Book information -->
+              <div class="book-info">
+
+                <!-- Book title -->
+                <h3>
+                  <%= book.title || "Untitled Book" %>
+                </h3>
+
+
+                <!-- Book author -->
+                <p class="author">
+
+                  <% if (book.author_name) { %>
+
+                    <%= book.author_name.slice(0, 2).join(", ") %>
+
+                  <% } else { %>
+
+                    Unknown Author
+
+                  <% } %>
+
+                </p>
+
+
+                <!-- Publication year -->
+                <p class="year">
+
+                  <% if (book.first_publish_year) { %>
+
+                    Published: <%= book.first_publish_year %>
+
+                  <% } else { %>
+
+                    Publication year unavailable
+
+                  <% } %>
+
+                </p>
+
+
+                <!-- Open the book record on Open Library -->
+                <% if (book.key) { %>
+
+                  <a
+                    href="https://openlibrary.org<%= book.key %>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="book-link"
+                  >
+                    Explore Book →
+                  </a>
+
+                <% } %>
+
+              </div>
+
+            </article>
+
+          <% }); %>
+
+        </div>
+
+      <% } %>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <p>
+      Book Explorer · Discover something new every day.
+    </p>
+
+    <p>
+      Powered by Open Library
+    </p>
+
+  </footer>
+
+</body>
+</html>
